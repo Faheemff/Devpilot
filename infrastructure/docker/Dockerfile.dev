@@ -1,0 +1,15 @@
+FROM node:24-bookworm-slim
+
+WORKDIR /workspace
+
+RUN corepack enable && corepack prepare pnpm@11.25.0 --activate
+
+COPY . .
+RUN pnpm install --frozen-lockfile
+
+ENV NODE_ENV=development
+ENV NEXT_TELEMETRY_DISABLED=1
+
+EXPOSE 3000 4000
+
+CMD ["pnpm", "dev"]
